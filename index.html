@@ -1,0 +1,132 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>制药与质量管理刷题室</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f7;color:#172b40;font:16px/1.65 system-ui,sans-serif}header{background:#143652;color:white;padding:24px max(20px,calc((100% - 950px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}header strong{font-size:21px}header small{color:#c5d7e5;display:block}main{max-width:950px;margin:24px auto;padding:0 16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.stat,section{background:white;border:1px solid #dbe4ed;border-radius:16px;padding:22px;box-shadow:0 4px 18px #183b5310}.stat b{font-size:28px;display:block;color:#145e79}.muted,small{color:#5c7084;font-size:14px}h1,h2,p{margin:0 0 14px}h1{font-size:26px}h2{font-size:20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}label{display:block;font-weight:600}select,textarea{width:100%;font:inherit;border:1px solid #aebfcd;border-radius:9px;padding:12px;background:white;color:inherit}textarea{min-height:160px;resize:vertical}button{font:inherit;cursor:pointer;border:1px solid #b4c6d5;border-radius:10px;background:white;color:#173b52;padding:11px 17px;font-weight:600}button.primary{background:#176b83;border-color:#176b83;color:white}button:disabled{opacity:.4;cursor:default}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.actions button{flex:1}.options{display:grid;gap:10px}.opt{text-align:left;font-weight:500;display:flex;gap:12px}.selected{border:2px solid #176b83;background:#e7f4f8}.good{background:#e4f6eb!important;border-color:#258653!important;color:#145c36}.bad{background:#fff0ee!important;border-color:#c45b52!important;color:#9c352e}.feedback{white-space:pre-wrap;border:1px solid #c5d8e4;background:#eff7fa;padding:18px;border-radius:12px;margin-top:18px}.progress{height:8px;background:#e1e9f0;border-radius:20px;overflow:hidden;margin:12px 0 22px}.progress i{height:100%;display:block;background:#176b83}.meta{display:flex;justify-content:space-between;color:#526b80;font-size:14px}.grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.grid button{padding:5px;min-width:36px;font-size:14px}.current{outline:2px solid #176b83}.hidden{display:none}footer{text-align:center;color:#60768a;font-size:13px;padding:24px}#note{font-size:14px;color:#61778a;margin-top:14px}@media(max-width:550px){header{padding:17px}header strong{font-size:17px}.stat,section{padding:15px}.stat b{font-size:23px}.stats{gap:6px}.stat{font-size:13px}.fields{grid-template-columns:1fr}h1{font-size:22px}}
+</style><header><div><strong>制药与质量管理 · 刷题室</strong><small>题库练习 / 错题巩固</small></div><button onclick="home()">首页</button></header><main><div class="stats"><div class="stat"><b id="total"></b>题库总量</div><div class="stat"><b id="master"></b>已掌握</div><div class="stat"><b id="wrong"></b>待巩固</div></div><section id="screen"></section><footer>学习进度保存在本机浏览器 · 参考答案以课堂和教材为准</footer></main><script>const Q=[
+['排列图（帕累托图）分析问题的基本依据是“关键的少数、次要的多数”。','判断题',true,'排列图按频次或损失金额排序，帮助识别主要问题。'],
+['卓越绩效模式的核心价值观可用“两个三角”概括，其中“结果三角”以顾客和市场为中心的结果为中心。','判断题',true,'题库原文如此表述。'],
+['若某工序只能监控均值而不能监控离散度，可能造成均值稳定但标准差增大时，仍产生超出规格的不合格品。','判断题',true,'均值受控不代表波动受控，需同时关注过程中心和离散程度。'],
+['过程能力指数 Cp 在 0.67～1.00（三级）时，说明过程能力不足，产品不合格率较高，需采取措施改进。','判断题',true,'题库该条字符有缺损，按“0.67＜Cp＜1.00”理解。'],
+['三次设计的核心环节是参数设计，它利用非线性效应寻找使质量特性波动最小的参数组合。','判断题',true,'参数设计是田口三次设计的重要环节。'],
+['使用 x̄-R 图时，正确的作图顺序是先用 R 图判断离散稳定，再用 x̄ 图判断均值稳定。','判断题',true,'先判断R图，再判断均值图。'],
+['控制图上的控制界限通常依据 3σ 原理确定。','判断题',true,'控制界限通常取中心线上下3倍标准差。'],
+['美国波多里奇国家质量奖设立于1987年。','判断题',true,'题库给出的年份为1987年。'],
+['质量管理体系是组织建立质量方针和质量目标以及实现这些目标的相互关联或相互作用的一组要素的体系。','判断题',true,'与题库前文定义一致。'],
+['“基于数据和信息的分析做出决策”体现的质量管理原则是循证决策。','判断题',true,'循证决策强调基于数据和信息分析。'],
+['AQL 值越小，表明对产品质量的要求越严格。','判断题',true,'可接收质量限越小，质量要求通常越严格。'],
+['FMEA 中 S、O、D 分别表示严重程度、发生频率、探测难易程度。','判断题',true,'S为严重度，O为发生度，D为探测度。'],
+['处理顾客投诉的正确做法是快速响应、真诚致歉、根因纠正、闭环反馈。','判断题',true,'与题库表述一致。'],
+['DMAIC 中 D（定义）阶段的核心任务是识别顾客关键质量特性（CTQ），明确项目问题与目标。','判断题',true,'定义阶段明确问题、目标和顾客需求。'],
+['某制药企业用 x̄-R 图监控装量差异，若 R 图失控而 x̄ 图受控，应优先排查引起离散增大的因素。','判断题',true,'应优先排查混合不均、设备波动、人员差异等波动来源。'],
+['服务质量特性通常包括功能性、经济性、安全性、时间性、舒适性和文明性。','判断题',true,'题库列出的六项服务质量特性。'],
+['朱兰三部曲中，将实际绩效与质量目标对比并采取纠正措施使其保持，属于质量控制。','判断题',true,'质量控制是评价实际绩效并处理偏差。'],
+['SERVQUAL 量表将服务质量维度归纳为有形性、可靠性、响应性、保证性和移情性。','判断题',true,'五个维度如题库所列。'],
+['排列图法中“80/20规律”是指约80%的质量问题由约20%的原因引起。','判断题',true,'这是关键少数原则的常见概括。'],
+['浴盆曲线中故障率最低且近似恒定的阶段是偶然（随机）故障期。','判断题',true,'随机故障期故障率相对稳定。'],
+['全面质量管理的“三全”是指全员、全过程、全组织（全方位）。','判断题',true,'题库采用全员、全过程、全组织的表述。'],
+['当预防成本占比≥50%、故障成本占比＜40%时，企业处于质量成本区域III（过剩区）。','判断题',true,'题库给出的区域III判据。'],
+['FTY（一次合格率/直通率）是指一次性通过全部工序检验而不返工返修的产品比率。','判断题',true,'FTY衡量一次通过全部工序的比例。'],
+['质量改进取得成效后，应将有效对策纳入标准并实施控制，以防止问题复发。','判断题',true,'将改进成果标准化并维持。'],
+['GB/T 4091规定中，连续9点落在中心线同一侧说明过程分布中心可能发生偏移。','判断题',true,'属于判异准则之一。'],
+['OC曲线表示接收概率 L(p) 随批质量 p 变化的曲线。','判断题',true,'OC曲线描述批质量与接收概率的关系。'],
+['产品（服务）认证针对特定产品符合标准，体系认证针对组织质量管理体系符合标准要求。','判断题',true,'两类认证的对象不同。'],
+['朱兰提出的质量管理三部曲是质量策划、质量控制、质量改进。','判断题',true,'三部曲的三个组成部分。'],
+['AQL（可接收质量限）是认为可以接受的连续交验批的过程平均不合格率上限。','判断题',true,'按题库定义理解。'],
+['CRM既是一种以顾客为中心的经营理念，也是一套管理软件与信息技术系统。','判断题',true,'CRM兼具管理理念和技术系统属性。'],
+['GB/T 2828.1中，放宽检验转回正常检验的条件包括出现1批不合格或附条件合格、生产不正常或质量部门认为必要时。','判断题',true,'按题库原文整理，具体转移规则应以标准原文为准。'],
+['分区法的基本思想是把收集的数据按不同来源分层比较，找出差异及其原因。','判断题',true,'分区/分层分析用于比较不同来源的数据。'],
+['实施CRM的核心目的在于识别、获取、保留和增值顾客，实现顾客价值与企业价值双赢。','判断题',true,'与题库表述一致。'],
+['质量屋的“天花板”填写的是工程特性（技术指标/设计要求）。','判断题',true,'质量屋顶部用于表示工程特性之间的相关关系；题库简化表述为工程特性。'],
+['DMAIC中C（控制）阶段的目的是将改进成果固化，通过控制计划、控制图等维持改进后的过程水平。','判断题',true,'控制阶段负责维持改进成果。'],
+['质量成本包括预防成本、鉴定成本、内部故障成本、外部故障成本。','判断题',true,'质量成本四大类。'],
+['世界三大质量奖包括日本戴明奖、美国波多里奇国家质量奖、欧洲EFQM卓越奖。','判断题',true,'题库列出三项及对应设立年份。'],
+['GB/T 19580卓越绩效评价准则的七大类目包括领导、战略、顾客与市场、过程管理等。','判断题',true,'题库只列举部分类目，表述为“包括”，因此判断为正确。'],
+['关于质量成本三区域判据，以下哪些说法符合题库？','多项选择题',['A','B','C'],'区域I：故障成本占比高、预防成本低，应加大预防投入；区域II：损失与预防大致相当，维持现状；区域III：预防成本高、故障成本低，适当削减鉴定和预防投入。',['区域I：故障成本占比高、预防成本低，应加大预防投入','区域II：损失与预防大致相当，应维持现状','区域III：预防成本占比≥50%、故障成本＜40%，适当削减鉴定和预防投入','三个区域都应持续大幅增加预防成本']],
+['关于克劳士比零缺陷理论，以下哪些属于其基本原则？','多项选择题',['A','B','C','D'],'质量即符合要求；质量产生于预防；工作标准是零缺陷；以不符合要求的代价衡量质量。',['质量即符合预先的要求','质量产生于预防','质量的工作准则是零缺陷','以不符合要求的代价衡量质量']],
+['质量管理体系文件的四个层级包括哪些？','多项选择题',['A','B','C','D'],'题库列出的四个层级为质量手册、程序文件、作业指导书、质量记录。',['质量手册','程序文件','作业指导书','质量记录']],
+['计数一次抽样方案的构成要素包括哪些？','多项选择题',['A','B','C'],'样本量n、合格判定数Ac、不合格判定数Re。',['样本量 n','合格判定数 Ac','不合格判定数 Re','过程均值 μ']],
+['关于质量控制与质量保证，以下哪些说法正确？','多项选择题',['A','B','C','D'],'质量控制旨在满足质量要求；质量保证提供满足要求的信任；质量控制不能取代质量保证；二者关注点不同。',['质量控制是作业技术及其活动的总称，目的是满足质量要求','质量保证致力于提供质量要求会得到满足的信任','质量控制可以完全取代质量保证','质量控制与质量保证关注点不同']],
+['顾客需求按重要性分层包括哪些？','多项选择题',['A','B','C'],'基本（必然）需求、期望（满意）需求、欣喜（兴奋）需求。',['期望（满意）需求','欣喜（兴奋）需求','基本（必然）需求','随机需求']],
+['质量管理新七种工具中，题库明确列出的有哪几项？','多项选择题',['A','B','C'],'题库列出亲和图（KJ法）、关联图、系统图（树图）。',['亲和图（KJ法）','关联图','系统图（树图）','控制图']],
+['质量是一组固有特性满足要求的程度；“特性是不能定量”且价格不是产品的固有质量特性。','判断题',false,'题库该句包含错误表述：质量特性可以是定量或定性的；价格通常不属于产品固有质量特性。'],
+['x̄-R图中，x̄图监控过程均值的变化，R图监控过程离散程度的变化。','判断题',true,'x̄图监控中心位置，R图监控波动。'],
+['田口损失函数 L=K(Y−m)²表明质量特性偏离目标值即产生损失。','判断题',true,'损失随偏离目标值的平方增加。'],
+['抽样检验是通过检验部分单位产品对整批产品的质量状况作出判断。','判断题',true,'抽取样本并据此推断批质量。'],
+['因果图可用于分析质量特性与其潜在原因之间的因果关系。','判断题',true,'因果图用于系统梳理潜在原因。'],
+['OC曲线的纵坐标是接收概率。','判断题',true,'横轴通常为批质量水平，纵轴为接收概率。'],
+['质量控制的核心是把实际绩效与质量目标对比并纠正偏差，使过程保持受控。','判断题',true,'与质量控制的定义一致。'],
+['绿带通常为兼职参加六西格玛项目的人员，在本职岗位实施较小规模改进项目。','判断题',true,'绿带通常兼职参与改进项目。'],
+['散布图用于分析两个变量之间的相关关系。','判断题',true,'散布图展示两个变量的相关趋势。'],
+['α是把合格批误判为不合格批的概率。','判断题',true,'α为生产方风险，即错拒风险。'],
+['FTY是一次性通过全部工序检验而不返工返修的比率。','判断题',true,'与第23题含义相同。'],
+['绘制因果图时，不能针对多个质量特性同时展开，通常从人、机、料、法、环、测等方面追查原因。','判断题',true,'按题库原文归纳；实际分析应围绕明确的质量特性展开。']
+];
+// 第二版题目增强：加入反向表述，避免判断题答案单一；错误题明确给出应改正的关键词。
+const falseEdits={
+  1:['卓越绩效模式的“结果三角”只以企业内部财务结果为中心，与顾客和市场结果无关。','正确关键词：结果应关注顾客与市场以及组织的综合绩效结果，不能说“只以企业内部财务结果为中心”。'],
+  4:['田口三次设计的核心环节是系统设计，参数设计并不是其中的重要环节。','正确关键词：参数设计是田口三次设计的核心环节之一。'],
+  7:['美国波多里奇国家质量奖设立于1988年。','正确关键词：1987年。'],
+  10:['AQL 值越大，表明对产品质量的要求越严格。','正确关键词：AQL值越小，质量要求通常越严格。'],
+  11:['FMEA 中 S、O、D 分别表示发生频率、严重程度、探测难易程度。','正确关键词：S＝严重程度；O＝发生频率；D＝探测难易程度。'],
+  13:['DMAIC 中 D（定义）阶段的核心任务是制定控制计划并长期维持改进成果。','正确关键词：D＝定义，识别顾客CTQ、明确项目问题与目标；维持成果属于C（控制）阶段。'],
+  15:['服务质量特性通常包括功能性、经济性、安全性、时间性、舒适性和耐久性。','正确关键词：文明性，而不是“耐久性”。'],
+  18:['排列图法中“80/20规律”是指约20%的质量问题由约80%的原因引起。','正确关键词：约80%的质量问题通常由约20%的主要原因引起。'],
+  20:['全面质量管理的“三全”是指全员、全过程、全设备。','正确关键词：全员、全过程、全组织（或全方位），不是“全设备”。'],
+  21:['当预防成本占比低于10%、故障成本占比低于40%时，企业处于质量成本区域III（过剩区）。','正确关键词：区域III的题库判据为预防成本占比≥50%、故障成本占比＜40%。'],
+  24:['GB/T 4091规定中，连续6点落在中心线同一侧说明过程分布中心发生偏移。','正确关键词：连续9点落在中心线同一侧；连续6点递增或递减是趋势准则。'],
+  25:['OC曲线表示批质量 p 随接收概率 L(p) 变化的曲线，纵坐标是批质量。','正确关键词：OC曲线的纵坐标是接收概率L(p)，横坐标是批质量水平p。'],
+  26:['产品认证针对组织质量管理体系，体系认证针对某一特定产品是否符合标准。','正确关键词：产品认证针对特定产品；体系认证针对组织质量管理体系。'],
+  29:['CRM的核心是以产品为中心，主要用于降低与顾客沟通的次数。','正确关键词：以顾客为中心，识别、获取、保留和增值顾客。'],
+  33:['质量屋的“天花板”填写顾客需求，工程特性填写在质量屋左侧。','正确关键词：题库将“天花板”对应工程特性（技术指标/设计要求）。'],
+  34:['DMAIC中 C（控制）阶段的目的是重新定义项目范围、识别顾客需求。','正确关键词：C＝控制，通过控制计划、控制图等维持改进成果。'],
+  45:['质量特性只能定量描述，不能用定性方式描述。','正确关键词：质量特性可以是定量的，也可以是定性的；价格通常不是产品固有质量特性。'],
+  46:['x̄-R图中，x̄图监控过程离散程度，R图监控过程均值变化。','正确关键词：x̄图监控过程均值；R图监控过程离散程度。'],
+  48:['抽样检验必须检验整批产品的每一个单位，才能判断整批质量。','正确关键词：检验部分样本单位，并据此对整批产品质量作出判断。'],
+  50:['OC曲线的纵坐标是拒收概率，横坐标是接收概率。','正确关键词：纵坐标为接收概率；横坐标为批质量水平。'],
+  52:['绿带通常是全职脱产领导公司级六西格玛项目的人员。','正确关键词：绿带通常兼职参与，在本职岗位实施较小规模改进项目。'],
+  54:['α是把不合格批误判为合格批的概率。','正确关键词：α是把合格批误判为不合格批的概率（生产方风险/错拒风险）。'],
+  56:['绘制因果图时，应同时把多个互不相关的质量特性放在同一张图中作为鱼头。','正确关键词：通常围绕一个明确的质量特性（结果）展开原因分析，再从人、机、料、法、环、测等方面追查。']
+};
+for (const [k,v] of Object.entries(falseEdits)) { Q[+k][0]=v[0]; Q[+k][2]=false; Q[+k][3]=v[1]+' '+Q[+k][3]; }
+// 多选题加入干扰项并改变正确选项位置；每题正确项数量不同，不再固定为ABC/ABCD。
+const multiLayouts={
+  38:{order:[3,0,4,2,1],extra:['区域II应立即停止全部质量活动','区域I应优先加大预防投入'],correct:[0,1,2]},
+  39:{order:[4,1,3,0,5,2],extra:['质量问题主要依靠最终检验发现','质量目标是允许一定数量缺陷'],correct:[0,1,2,3]},
+  40:{order:[2,4,0,3,1,5],extra:['顾客满意度报告','年度经营计划'],correct:[0,1,2,3]},
+  41:{order:[3,1,4,0,2],extra:['过程标准差 σ','检验员人数'],correct:[0,1,2]},
+  42:{order:[2,4,1,3,0,5],extra:['质量保证可以完全取代质量控制','质量控制只负责编写质量手册'],correct:[0,1,3]},
+  43:{order:[3,1,0,4,2],extra:['法规强制需求','企业内部需求'],correct:[0,1,2]},
+  44:{order:[2,4,0,3,1],extra:['直方图','控制图'],correct:[0,1,2]}
+};
+for (const [key,cfg] of Object.entries(multiLayouts)) {
+  const q=Q[+key], original=q[4].slice();
+  const all=original.concat(cfg.extra);
+  q[4]=cfg.order.map(i=>all[i]);
+  q[2]=cfg.correct.map(i=>String.fromCharCode(65+q[4].indexOf(all[i]))).sort();
+  q[3]+=' 请注意辨别概念边界，干扰项为相近但不符合题库表述的说法。';
+}
+Q.push(
+['GB/T 4091 判异准则（至少四种）','简答题',null,'1个点落在A区以外；连续9点落在中心线同一侧；连续6点递增或递减；连续14点交替上下。'],
+['简述质量成本三区域及改进方向。','简答题',null,'区域I改进区：故障成本高、预防成本低，加大预防投入；区域II最适宜区：损失与预防大致相当，维持现状；区域III过剩区：预防成本高、故障成本低，适当削减鉴定和预防投入。目标是向质量成本曲线最低点靠拢。'],
+['排列图','名词解释',null,'按频次或损失金额降序排列并计算累计频率，依据关键的少数、次要的多数寻找主要改进方向，又称帕累托图。'],
+['内部顾客','名词解释',null,'组织内部相互服务的对象，例如下一道工序是上一道工序的顾客。'],
+['质量管理体系','名词解释',null,'组织建立质量方针和质量目标以及实现这些目标的相互关联或相互作用的一组要素。'],
+['顾客满意度','名词解释',null,'顾客对其要求已被满足程度的感受。'],
+['三个单元串联，写出系统可靠度公式。单元2改为两套可靠度均为0.95的并联冗余，求新的单元2可靠度及系统可靠度表达式。','计算题',null,'R=R₁×R₂×R₃。R₂′=1−(1−0.95)²=0.9975；R′=R₁×0.9975×R₃。并联只要至少一套正常工作即可。'],
+['扬程','名词解释',null,'泵对单位重量流体提供的有效能量，表征泵输送流体的能力。'],
+['间壁式换热器','名词解释',null,'冷热流体被固体壁隔开，互不接触，热量经壁面传递的换热设备。'],
+['过饱和度','名词解释',null,'溶液浓度超过饱和浓度的程度，是结晶的推动力。'],
+['灯检','名词解释',null,'规定光照下检查液体制剂，剔除含可见异物不合格品的操作。'],
+['真空检漏','名词解释',null,'抽真空后检测压力变化，判断包装、设备有无泄漏。'],
+['在线清洗（CIP）','名词解释',null,'设备不拆卸，用清洗液循环自动清洗内壁，满足GMP。'],
+['纯化水','名词解释',null,'饮用水经适宜工艺制得，用于制剂配制、器具清洗，不可直接配制注射剂。'],
+['请比较流化床干燥、喷雾干燥和真空冷冻干燥在适用物料状态、核心工作原理、主要优势与限制方面的差异；并分别为湿颗粒、希望液体一步得到粉末、高价值热敏生物活性制品选择优先设备。','简答题',null,'①流化床干燥：适合具有良好流化性的颗粒，热气流使颗粒流化，气固充分混合，传热传质快、床温较均匀；过细会夹带、过大难流化，高湿高黏或易团聚物料不利。合适粒径、黏性不高的湿颗粒优先选流化床。\n②喷雾干燥：适合溶液、乳液或悬浮液；雾化成微小液滴，与热风接触快速蒸发成粉。液体可连续一步成粉；需关注雾化器、进出口温度、粘壁、粉尘回收和粒度。液体一步成粉优先选喷雾干燥。\n③真空冷冻干燥：适合高价值、热敏、易氧化或有生物活性的制品；预冻后真空升华去冰，再解析去除吸附水，产品多孔、低含水、复溶性好；投资高、能耗高、周期长、产能低。高价值热敏生物活性制品优先冻干。'],
+['以中药水提液为例，写出“提取→固液分离→浓缩”每一步的一种代表设备，并说明作用和一个关键控制参数。','简答题',null,'①提取：多能提取罐，完成药材煎煮、温浸或热回流提取，控制提取温度、时间和加水量。\n②固液分离：板框压滤机或碟片式离心机，除去药渣和悬浮物，控制过滤压差或离心转速。\n③浓缩：外循环式或降膜式真空浓缩器，减压低温浓缩，控制真空度、加热温度和浓缩液相对密度。答案合理即可。'],
+['简述无菌分装粉针剂生产联动线的组成及各设备的作用。','简答题',null,'①超声波洗瓶机：清洗西林瓶；②隧道灭菌箱：干燥、灭菌；③抗生素玻璃瓶粉剂分装机（螺杆式或气流式）：定量分装药粉并加胶塞；④轧盖机：轧铝盖密封防吸湿；⑤灯检机：检查异物和外观；⑥贴签机：贴标签；各机由传送带连接成线。'],
+['某中药提取液1000 kg，含固形物5%（质量分数），经真空浓缩得到含固形物25%的浓缩液。不计损失，求浓缩液质量和蒸发水量，并写出衡算步骤。','计算题',null,'①确定衡算范围为浓缩器，流程：提取液→浓缩器→浓缩液＋蒸发水；②选基准1000 kg；③固形物衡算：1000×5%=W×25%，W=200 kg；④总物料衡算：蒸发水量=1000−200=800 kg；⑤物料平衡：输入1000 kg=浓缩液200 kg＋蒸发水800 kg。'],
+['结合中药提取车间实例，论述车间布置中如何处理防爆、出渣、洁净分区和人流物流等问题。','论述题',null,'①防爆：乙醇等有机溶剂区域配防爆电器、通风、可燃气体报警，防静电。\n②出渣：独立出渣区，密闭排渣，废渣及时外运，防止污染洁净区。\n③洁净分区：提取为一般区；药液后续工序按等级划分，维持压差，防交叉污染。\n④人流物流：人、物通道分开，单向流动；人员按流程更衣进入洁净区。\n⑤其他：预留设备检修清洁空间，配套排风排水，满足GMP要求。']
+);
+</script><script>
+const $=id=>document.getElementById(id),root=$('screen');let records={},session=null;try{records=JSON.parse(localStorage.getItem('pharmaRecords')||'{}');session=JSON.parse(localStorage.getItem('pharmaSession')||'null')}catch{};const subjective=q=>q[2]===null;const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function save(){try{localStorage.setItem('pharmaRecords',JSON.stringify(records));localStorage.setItem('pharmaSession',JSON.stringify(session))}catch{}stats()}function stats(){$('total').textContent=Q.length;$('master').textContent=Object.values(records).filter(v=>v===true).length;$('wrong').textContent=Object.values(records).filter(v=>v===false).length}function home(){stats();root.innerHTML='<h1>开始练习</h1><p class="muted">选择练习范围与出题方式。</p><div class="fields"><label>题型<select id="scope"><option value="all">全部题型</option>'+[...new Set(Q.map(q=>q[1]))].map(t=>'<option>'+t+'</option>').join('')+'</select></label><label>出题方式<select id="order"><option value="seq">按题库顺序</option><option value="random">随机出题</option></select></label></div><div class="actions"><button class="primary" onclick="begin(false)">开始刷题</button><button onclick="begin(true)">重做错题</button></div>'+(session?'<div class="actions"><button onclick="render()">继续上次练习</button></div>':'')+'<p id="note">原 TXT 质量管理题库与课堂制药工程题目均已收录。原题库部分答案为整理推断，请以教材为准。</p><div class="actions"><button onclick="if(confirm(\'确定清空记录？\')){records={};session=null;save();home()}">清空学习记录</button></div>'}function begin(w){let scope=$('scope').value,ids=Q.map((q,i)=>i).filter(i=>(scope==='all'||Q[i][1]===scope)&&(!w||records[i]===false));if(!ids.length){alert('该范围暂无题目');return}if($('order').value==='random')for(let i=ids.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}session={ids,pos:0,work:{}};save();render()}function entry(){let id=session.ids[session.pos];return session.work[id]??=( {a:null,submitted:false,result:null} )}function render(){let {ids,pos}=session,id=ids[pos],q=Q[id],e=entry(),sub=subjective(q),opts=q[1]==='判断题'?['正确','错误']:q[4],done=ids.filter(i=>typeof session.work[i]?.result==='boolean').length;let html='<div class="meta"><span>'+q[1]+' · 第 '+(pos+1)+' / '+ids.length+' 题</span><span>已完成 '+done+'</span></div><div class="progress"><i style="width:'+done/ids.length*100+'%"></i></div><h2>'+esc(q[0])+'</h2>';if(sub){html+='<textarea id="answer" placeholder="输入你的答案（也可默背后直接提交）" '+(e.submitted?'readonly':'')+'>'+esc(e.a)+'</textarea>'}else{html+='<div class="options">'+opts.map((o,i)=>{let k=q[1]==='判断题'?String(i===0):String.fromCharCode(65+i),selected=Array.isArray(e.a)?e.a.includes(k):e.a===k,correct=Array.isArray(q[2])?q[2].includes(k):String(q[2])===k;return '<button class="opt '+(selected?'selected ':'')+(e.submitted?(correct?'good':selected?'bad':''):'')+'" onclick="choose('+i+')" '+(e.submitted?'disabled':'')+'><b>'+String.fromCharCode(65+i)+'</b>'+esc(o)+'</button>'}).join('')+'</div>'}
+if(e.submitted){let title=e.result===null?'请对照参考答案进行自评':e.result?'回答正确 / 已掌握':'回答错误 / 待巩固';let answer=sub?q[3]:(q[1]==='判断题'?(q[2]?'正确':'错误'):q[2].join('、'))+'\n'+q[3];html+='<div class="feedback '+(e.result===true?'good':e.result===false?'bad':'')+'"><b>'+title+'</b>\n\n参考答案：\n'+esc(answer)+'</div>';if(sub)html+='<div class="actions"><button class="good" onclick="grade(true)">已掌握</button><button class="bad" onclick="grade(false)">未掌握</button></div>'}
+html+='<div class="actions"><button onclick="move(-1)" '+(pos===0?'disabled':'')+'>上一题</button>'+(!e.submitted?'<button class="primary" onclick="submit()">提交答案</button>':'')+'<button class="primary" onclick="move(1)" '+(e.submitted&&e.result===null?'disabled':'')+'>'+(pos===ids.length-1?'查看结果':'下一题')+'</button></div><div class="grid">'+ids.map((i,j)=>'<button class="'+(session.work[i]?.result===true?'good ':session.work[i]?.result===false?'bad ':'')+(j===pos?'current':'')+'" onclick="jump('+j+')">'+(j+1)+'</button>').join('')+'</div>';root.innerHTML=html;if($('answer')&&!e.submitted)$('answer').oninput=()=>{e.a=$('answer').value;save()};save()}function choose(i){let q=Q[session.ids[session.pos]],e=entry(),k=q[1]==='判断题'?String(i===0):String.fromCharCode(65+i);if(e.submitted)return;if(Array.isArray(q[2])){let a=e.a||[];e.a=a.includes(k)?a.filter(x=>x!==k):[...a,k]}else e.a=k;render()}function grade(v){let e=entry();e.result=v;records[session.ids[session.pos]]=v;save();render()}function submit(){let q=Q[session.ids[session.pos]],e=entry();if(!subjective(q)&&(!e.a||Array.isArray(e.a)&&!e.a.length)){alert('请先选择答案');return}e.submitted=true;if(!subjective(q)){grade(Array.isArray(q[2])?e.a.length===q[2].length&&q[2].every(x=>e.a.includes(x)):e.a===String(q[2]));return}render()}function jump(j){session.pos=j;render()}function move(d){let p=session.pos+d;if(p>=session.ids.length){finish();return}if(p>=0)jump(p)}function finish(){let ids=session.ids,r=ids.filter(i=>session.work[i]?.result===true).length,w=ids.filter(i=>session.work[i]?.result===false).length;root.innerHTML='<h1>本次练习统计</h1><h2>'+Math.round(r/ids.length*100)+'% 正确率</h2><p>答对 '+r+' 题 · 答错 '+w+' 题 · 未完成 '+(ids.length-r-w)+' 题</p><div class="actions"><button onclick="render()">返回查看题目</button><button class="primary" onclick="home()">返回首页</button></div><div class="actions"><button onclick="retry()">重做本次错题</button></div>'}function retry(){let ids=session.ids.filter(i=>session.work[i]?.result===false);if(!ids.length){alert('本次暂无错题');return}session={ids,pos:0,work:{}};render()}home();
+</script></html>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"7939e04a4baf43c8b86a560f74aac60e","spa":2}' crossorigin="anonymous"></script>
